@@ -8,33 +8,38 @@
 <body>
 
 
-    <input type="text" class="form-control" id="temp" placeholder="Input degree value:">
-    <input type="text" class="form-control" id="humidity" placeholder="Input percentage value:">
-    <button class="btn btn-info" onclick="checkAge()">Check</button>
+    <input type="temperature" class="form-control" id="temperature" placeholder="Input degree value:">
+    <input type="humidity" class="form-control" id="humidity" placeholder="Input percentage value:">
+    <button class="btn btn-info" onclick="checkHeatIndex()">Check</button>
 
 
     <script>
 
-        function teamRank(){
-            var rank = "1st";
+        function checkHeatIndex(){
+            var HeatIndex = temperature + (0.33 * humidity) - 4;
+            var temperature = document.getElementById("temperature").value;
+            var humidity = document.getElementById("humidity").value;
 
             message = "";
 
             switch(true){
-                case (rank === "1st"):
-                    message = "Champion!";
+                case (HeatIndex <= 27):
+                    message = "Comfortable / Cool";
                     break;
-                case (rank === "2nd"):
-                    message = "First Runner Up!";
+                case ((HeatIndex >= 28) && (HeatIndex <= 32)):
+                    message = "Warm";
                     break;
-                case (rank === "3rd"):
-                    message = "Second Runner Up!";
+                case ((HeatIndex >= 33) && (HeatIndex <= 37)):
+                    message = "Hot";
                     break;
-                case (rank === "4th"):
-                    message = "Third Runner Up!";
+                case ((HeatIndex >= 38) && (HeatIndex <= 41)):
+                    message = "Very Hot / Caution";
+                    break;
+                case (HeatIndex >= 42):
+                    message = "Extreme Heat / Danger";
                     break;
                 default:
-                    message = "Rank could not be determined."
+                    message = "Could not be determined. Please put a valid value."
             }
                 alert(message);
         }
