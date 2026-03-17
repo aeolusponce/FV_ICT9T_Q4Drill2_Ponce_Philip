@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q4 Drill 2</title>
+</head>
+<body>
+
+
+    <input type="text" class="form-control" id="temp" placeholder="Input degree value:">
+    <input type="text" class="form-control" id="humidity" placeholder="Input percentage value:">
+    <button class="btn btn-info" onclick="checkAge()">Check</button>
+
+
+    <script>
+
+        function teamRank(){
+            var rank = "1st";
+
+            message = "";
+
+            switch(true){
+                case (rank === "1st"):
+                    message = "Champion!";
+                    break;
+                case (rank === "2nd"):
+                    message = "First Runner Up!";
+                    break;
+                case (rank === "3rd"):
+                    message = "Second Runner Up!";
+                    break;
+                case (rank === "4th"):
+                    message = "Third Runner Up!";
+                    break;
+                default:
+                    message = "Rank could not be determined."
+            }
+                alert(message);
+        }
+        </script>
+
+
+</body>
+</html>
